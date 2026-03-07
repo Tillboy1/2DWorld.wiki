@@ -1,4 +1,4 @@
-This game is inspired by the hollow knight Franchise
+This game is inspired by the hollow knight Franchise                                       
 their art style, their mechanics, their target audience, their Unique Selling Point (USP).
 
 Games within the space 
