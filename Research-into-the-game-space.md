@@ -1,1 +1,1 @@
-This game is similar to
+This game is inspired by the hollow knight Franchise
