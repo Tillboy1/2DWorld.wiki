@@ -1,4 +1,4 @@
-The main idea for my game is Sequel to hollow knight Silksong
+The main idea for my game is prequel to hollow knight
 
 my character is going to be based off the idea of removing some of the mobility to deal more damage while having a larger icon this is due to the focus on it during Silksong while Hollow night was more well-rounded fighter. due to this I want my character to be larger than pervious protagonists while still containing that option of combat style that hollow knight franchise consists off
 
