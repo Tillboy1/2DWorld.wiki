@@ -1,4 +1,5 @@
 planning of game aspects:
+
 <img width="2360" height="1640" alt="image" src="https://github.com/user-attachments/assets/38c92059-8d19-4b12-9672-3e0e69c3ea6d" />
 
 
