@@ -12,7 +12,7 @@ flowcharts of code and pseudocode
 
 <img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
 
-Stretch Goal
+_**Stretch Goal**_
 <img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
 
 Asset list
