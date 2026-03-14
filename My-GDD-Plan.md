@@ -21,7 +21,11 @@ also used is a coroutine which is started at the end to make sure there is no ac
 inputs and basic left right movement which used the inputaction.callbackcontext so then I can have it interact with unity's 'new' input system to make game inputs easier to add more controllers input like the controller on the arcade machine
 
 <img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
-aaa
+Starts the 
+
+sets the location of the player mainly used for spikes
+
+this is the coroutine made from ienumerator that allows the delay of a command after the yeild which uses the wait for second
 
 _**Stretch Goal**_
 <img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
