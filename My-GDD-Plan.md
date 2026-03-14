@@ -5,7 +5,9 @@ made a layout for the first area design this helped streamline the process of fi
 
 flowcharts of code and pseudocode
 <img width="1785" height="1316" alt="image" src="https://github.com/user-attachments/assets/00183688-e89e-40f6-967e-bc139883f603" />
-i use a instance system to make it so each spawned player will get there own camera which also sets the current camera into the code to make it so when the player enters new areas the camera is able to explore to the same degree as the players expected range so it stopes before getting to the edge of each room
+this also holds the public variables to make it easy to change any variable names and keeps them in groups for ease of reading
+
+I use a instance system to make it so each spawned player will get there own camera which also sets the current camera into the code this is useful for the flow camera script following the player so the player can add data to the follow camera
 
 <img width="2084" height="347" alt="image" src="https://github.com/user-attachments/assets/d43e1448-2341-488e-88e7-7e55a29b2576" />
 
