@@ -10,6 +10,7 @@ this also holds the public variables to make it easy to change any variable name
 I use a instance system to make it so each spawned player will get there own camera which also sets the current camera into the code this is useful for the flow camera script following the player so the player can add data to the follow camera
 
 <img width="2084" height="347" alt="image" src="https://github.com/user-attachments/assets/d43e1448-2341-488e-88e7-7e55a29b2576" />
+I used fixed update so then differing fps between computers will not increase or reduce the amount of movement and jump speed from the players perspective which could make the game unplayable
 
 <img width="2062" height="893" alt="image" src="https://github.com/user-attachments/assets/0b6067f7-133e-46ce-b270-2366911e8fa0" />
 
