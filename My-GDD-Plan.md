@@ -13,12 +13,15 @@ I use a instance system to make it so each spawned player will get there own cam
 I used fixed update so then differing fps between computers will not increase or reduce the amount of movement and jump speed from the players perspective which could make the game unplayable
 
 <img width="2062" height="893" alt="image" src="https://github.com/user-attachments/assets/0b6067f7-133e-46ce-b270-2366911e8fa0" />
-jump
+the jump part of the scripts uses a raycast to find if there is a object with the ground layer mask on the object. 
+so the player can only jump when on a piece of ground or platform this stops the player repeatedly clicking space to fly
+also used is a coroutine which is started at the end to make sure there is no accidental multi jumps between the first click and the ray cast leaving the ground
 
 <img width="1324" height="623" alt="image" src="https://github.com/user-attachments/assets/624c7faf-c76c-4362-9bfc-8be7bec6fa8f" />
 inputs and basic left right movement which used the inputaction.callbackcontext so then I can have it interact with unity's 'new' input system to make game inputs easier to add more controllers input like the controller on the arcade machine
 
 <img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
+aaa
 
 _**Stretch Goal**_
 <img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
