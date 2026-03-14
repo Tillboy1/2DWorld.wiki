@@ -15,7 +15,7 @@ I used fixed update so then differing fps between computers will not increase or
 <img width="2062" height="893" alt="image" src="https://github.com/user-attachments/assets/0b6067f7-133e-46ce-b270-2366911e8fa0" />
 
 <img width="1324" height="623" alt="image" src="https://github.com/user-attachments/assets/624c7faf-c76c-4362-9bfc-8be7bec6fa8f" />
-Basic movement
+inputs and basic left right movement which used the inputaction.
 
 <img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
 
