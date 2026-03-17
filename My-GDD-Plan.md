@@ -36,7 +36,7 @@ pseudocode of code - Player Stats
 <img width="1021" height="641" alt="image" src="https://github.com/user-attachments/assets/46f627a6-6aca-47e2-ae4b-5f34a632d773" />
 All the variables are placed in the same space with headers to separate them in the inspector
 
-<img width="883" height="433" alt="image" src="https://github.com/user-attachments/assets/2a1dfbc3-f823-486a-b3a2-9b3c227811d7" />
+<img width="829" height="235" alt="image" src="https://github.com/user-attachments/assets/1649e379-6eec-41d7-b4ab-61117410cb37" />
 Gets all the objects and private variables i also used the find first gameobject with tag to make it quick to test the information
 
  
