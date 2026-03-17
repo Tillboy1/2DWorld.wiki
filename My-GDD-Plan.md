@@ -33,7 +33,13 @@ _**Stretch Goal**_
 Flow Chart
 
 pseudocode of code - Player Stats
+<img width="288" height="644" alt="image" src="https://github.com/user-attachments/assets/28540673-c151-4fbd-9c81-165a87a655fa" />
+All the variables are placed in the same space with headers to separate them in the inspector
 
+<img width="571" height="575" alt="image" src="https://github.com/user-attachments/assets/852177ac-ae71-4861-a4f7-e72ecea50a5d" />
+Gets all the objects and private variables i also used the find first gameobject with tag to make it quick to test the information
+
+ 
 
 Flow Chart
 
