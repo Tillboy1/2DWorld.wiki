@@ -42,7 +42,7 @@ Gets all the objects and private variables i also used the find first gameobject
 <img width="1618" height="606" alt="image" src="https://github.com/user-attachments/assets/fd08bdde-6433-4303-b299-25777613ff16" />
 
  
-<img width="1400" height="478" alt="image" src="https://github.com/user-attachments/assets/43d91bf6-f403-4fba-a5e0-b3812628b679" />
+<img width="1625" height="631" alt="image" src="https://github.com/user-attachments/assets/0a120a56-a2c4-4069-b9a1-ce8b4bcbcd6d" />
 
 
 Flow Chart
