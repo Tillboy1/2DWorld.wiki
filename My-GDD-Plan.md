@@ -43,10 +43,12 @@ Gets all the objects and private variables i also used the find first gameobject
 Current callback
  
 <img width="1625" height="631" alt="image" src="https://github.com/user-attachments/assets/0a120a56-a2c4-4069-b9a1-ce8b4bcbcd6d" />
-Menu's
+these lines of code primarily are used to display UI as required while also making the inputs be multifunctional to reduce for amount of keybind overall required which is essential for controller and arcade implementation
 
 <img width="1619" height="639" alt="image" src="https://github.com/user-attachments/assets/16d0a9eb-8569-4470-8d0e-a90c57ce3712" />
-Functional
+Functional aspects of the already mentioned scripts shown above. these primarily use the players inputs to show the direction by manipulating the sprite using the rotation as well as changing the location of the area for the attack area for the combat
+
+this also shows the area to interact which is primarily used by other scripts to allow for the all player inputs be centralised on the player which was vital due to the multiplayer aspects.
 
 <img width="810" height="1416" alt="image" src="https://github.com/user-attachments/assets/06d3778a-72b4-4a67-85e0-cc695ab28ba8" />
 Combat focused this second constrains the use of the before mentioned use of the input system using callbackcontext to make the input be easy to implement. 
