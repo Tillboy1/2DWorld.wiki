@@ -37,10 +37,10 @@ pseudocode of code - Player Stats
 All the variables are placed in the same space with headers to separate them in the inspector
 
 <img width="1647" height="348" alt="image" src="https://github.com/user-attachments/assets/4085438e-7b7d-49f1-84cd-aa1cf39d157e" />
-Gets all the objects and private variables i also used the find first gameobject with tag to make it quick to test the information
+Gets all the objects and private variables I also used the find first gameobject with tag to make it quick to test the information
 
 <img width="1618" height="606" alt="image" src="https://github.com/user-attachments/assets/fd08bdde-6433-4303-b299-25777613ff16" />
-Current callback
+these comprise of inputs from the player using the new input system which uses unity events via the use of callbackcontext which just makes it more reconfigurable for keybinds.
  
 <img width="1625" height="631" alt="image" src="https://github.com/user-attachments/assets/0a120a56-a2c4-4069-b9a1-ce8b4bcbcd6d" />
 these lines of code primarily are used to display UI as required while also making the inputs be multifunctional to reduce for amount of keybind overall required which is essential for controller and arcade implementation
