@@ -39,7 +39,7 @@ All the variables are placed in the same space with headers to separate them in 
 <img width="1647" height="348" alt="image" src="https://github.com/user-attachments/assets/4085438e-7b7d-49f1-84cd-aa1cf39d157e" />
 Gets all the objects and private variables i also used the find first gameobject with tag to make it quick to test the information
 
-<img width="1527" height="411" alt="image" src="https://github.com/user-attachments/assets/12b0032b-3f4b-4e7c-b044-02201e118dcd" />
+<img width="1618" height="606" alt="image" src="https://github.com/user-attachments/assets/fd08bdde-6433-4303-b299-25777613ff16" />
 
  
 <img width="1400" height="478" alt="image" src="https://github.com/user-attachments/assets/43d91bf6-f403-4fba-a5e0-b3812628b679" />
