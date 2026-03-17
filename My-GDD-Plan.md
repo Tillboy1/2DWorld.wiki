@@ -85,6 +85,7 @@ sending info to camera
 Flow Chart
 
 pseudocode of code - Enemy AI
+<img width="1541" height="636" alt="image" src="https://github.com/user-attachments/assets/6a5649da-6521-479b-a6a1-612cbc10b788" />
 
 
 Flow Chart
