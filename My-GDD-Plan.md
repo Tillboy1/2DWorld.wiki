@@ -40,10 +40,16 @@ All the variables are placed in the same space with headers to separate them in 
 Gets all the objects and private variables i also used the find first gameobject with tag to make it quick to test the information
 
 <img width="1618" height="606" alt="image" src="https://github.com/user-attachments/assets/fd08bdde-6433-4303-b299-25777613ff16" />
-
+Current callback
  
 <img width="1625" height="631" alt="image" src="https://github.com/user-attachments/assets/0a120a56-a2c4-4069-b9a1-ce8b4bcbcd6d" />
+Menu's
 
+<img width="1619" height="639" alt="image" src="https://github.com/user-attachments/assets/16d0a9eb-8569-4470-8d0e-a90c57ce3712" />
+Functional
+
+<img width="810" height="1416" alt="image" src="https://github.com/user-attachments/assets/06d3778a-72b4-4a67-85e0-cc695ab28ba8" />
+Combat
 
 Flow Chart
 
