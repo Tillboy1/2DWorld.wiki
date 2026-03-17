@@ -39,6 +39,8 @@ All the variables are placed in the same space with headers to separate them in 
 <img width="1647" height="348" alt="image" src="https://github.com/user-attachments/assets/4085438e-7b7d-49f1-84cd-aa1cf39d157e" />
 Gets all the objects and private variables i also used the find first gameobject with tag to make it quick to test the information
 
+<img width="1312" height="613" alt="image" src="https://github.com/user-attachments/assets/d143e0a5-12ed-46c5-a467-62dbba21a42e" />
+
  
 
 Flow Chart
