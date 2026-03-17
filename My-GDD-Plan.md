@@ -65,10 +65,24 @@ Coroutines through IEnumerator. which means the code can be set to happen after 
 Flow Chart
 
 pseudocode of code - Camera Movement
+<img width="1650" height="213" alt="image" src="https://github.com/user-attachments/assets/39729ea0-7740-49f8-bbdc-85bd3049bb20" />
+Variables
+
+<img width="837" height="789" alt="image" src="https://github.com/user-attachments/assets/88c18214-2d0a-4878-b637-143aca471131" />
+Moving camera
+
+<img width="1648" height="344" alt="image" src="https://github.com/user-attachments/assets/f63a4084-442c-47ec-ac11-10d61b1b9447" />
+Multiplayer Cam / entering new area
+
+Room Directors
+<img width="1622" height="654" alt="image" src="https://github.com/user-attachments/assets/e447fbf6-67c5-48e6-809c-183d81418558" />
+on trigger enter
+
+<img width="1462" height="416" alt="image" src="https://github.com/user-attachments/assets/c96e57b6-17c3-49f4-8453-d04b8af09c10" />
+sending info to camera
 
 
 Flow Chart
-
 
 pseudocode of code - Enemy AI
 
