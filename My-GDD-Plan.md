@@ -3,7 +3,7 @@ planning of game aspects:
 <img width="2360" height="1640" alt="image" src="https://github.com/user-attachments/assets/38c92059-8d19-4b12-9672-3e0e69c3ea6d" />
 made a layout for the first area design this helped streamline the process of figuring out the locations of objects as well as desired mechanics like the breakable walls, rest locations, Switches, Doorways, enemy spawn locations as well as spike locations
 
-flowcharts of code and pseudocode
+pseudocode of code - Movement And Climbing
 <img width="1785" height="1316" alt="image" src="https://github.com/user-attachments/assets/00183688-e89e-40f6-967e-bc139883f603" />
 this also holds the public variables to make it easy to change any variable names and keeps them in groups for ease of reading
 
@@ -30,7 +30,20 @@ this is the coroutine made from ienumerator that allows the delay of a command a
 _**Stretch Goal**_
 <img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
 
-Asset list
-found in Dev Log to keep clarity
+Flow Chart
 
-TimeLine
+pseudocode of code - Player Stats
+
+
+Flow Chart
+
+pseudocode of code - Camera Movement
+
+
+Flow Chart
+
+
+pseudocode of code - Enemy AI
+
+
+Flow Chart
