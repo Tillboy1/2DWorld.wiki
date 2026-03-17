@@ -49,10 +49,16 @@ Menu's
 Functional
 
 <img width="810" height="1416" alt="image" src="https://github.com/user-attachments/assets/06d3778a-72b4-4a67-85e0-cc695ab28ba8" />
-Combat
+Combat focused this second constrains the use of the before mentioned use of the input system using callbackcontext to make the input be easy to implement. 
+
+while also using the inheritance system built into unity to make it possible to easily check if anything in the hit area has the enemy base script to see if it should be attacked while also making it capable to hit other objects with scripts to use there functionality in a similar manor using inheritance.
+
+damage uses the popularised game mechanic of temporary hp meaning unable to be returned by normal mechanics able to the player while also using this as a possibility to express the ability to overspill to deal more damage to the base health if the damage is over the temp hp amount which at the current time of typing this is still in testing as shown by the debug statements while also using the coroutines shown later to display other aspects like the death animation and respawning
+
+this also contains the bind ability that allows the player to heal using a integer  variable to limit the uses of this to stop the player from eternally healing
 
 <img width="1628" height="576" alt="image" src="https://github.com/user-attachments/assets/7f25c0fc-8224-4b63-a2b9-685db2fdaef0" />
-Coroutines through IEnumerator.
+Coroutines through IEnumerator. which means the code can be set to happen after a point beyond the next frame making it more easily to make more complex systems like the visual of death then respawning after a set time in this case after yield return new by using wait for seconds to allow the separation of the actions required 
 
 Flow Chart
 
