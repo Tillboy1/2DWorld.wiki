@@ -89,15 +89,15 @@ pseudocode of code - Enemy AI
 Enums and variables
 
 <img width="1614" height="595" alt="image" src="https://github.com/user-attachments/assets/563d2d14-210e-4887-b0f3-698b716affae" />
-Closest player
+Closest player function 
 
 <img width="1628" height="354" alt="image" src="https://github.com/user-attachments/assets/791f04cb-b3f7-4b4b-b21a-780e0ee9b7dd" />
-Combat
+these are the damaged base parts of the enemy which allows for the defeat of enemies while also using the virtual modifier to allow inherited enemies can customise there damage and death for example the area enemy drop currency when they die 
 
 <img width="1624" height="622" alt="image" src="https://github.com/user-attachments/assets/61ed767a-896d-43cc-9b06-ed56fd7e5780" />
-showing attack list
+showing attack list this makes it so the attack slots appear in the inspector so any level designers can easily change mechanics of the player
 
 <img width="1624" height="234" alt="image" src="https://github.com/user-attachments/assets/4eb66eca-f4d4-4832-a50f-53fecce7cf46" />
-Creating Attacks Slots 
+Creating Attacks Slots I used a class to make it into a separate variable which allows for the quick production of attacks later on
 
 Flow Chart
