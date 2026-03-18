@@ -66,7 +66,6 @@ Coroutines through IEnumerator. which means the code can be set to happen after 
 
 Flow Chart
 <img width="791" height="1690" alt="image" src="https://github.com/user-attachments/assets/d7cc988b-b496-4a0b-86fc-cb0588e36a7b" />
-<img width="791" height="1690" alt="image" src="https://github.com/user-attachments/assets/d7cc988b-b496-4a0b-86fc-cb0588e36a7b" />
 
 
 pseudocode of code - Camera Movement
