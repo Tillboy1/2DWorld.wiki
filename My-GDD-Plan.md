@@ -29,9 +29,10 @@ this is the coroutine made from ienumerator that allows the delay of a command a
 
 _**Stretch Goal**_
 <img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
+Climbing script has 3 parts one to start climbing one to continue climbing and another to stop climbing by jumping
 
 Flow Chart
-<img width="634" height="827" alt="image" src="https://github.com/user-attachments/assets/14317f52-d2e9-4091-92a5-fe1a8388f9ea" />
+<img width="1173" height="844" alt="image" src="https://github.com/user-attachments/assets/19b5ca1a-4a81-4eb0-ab66-1a2ef2b3c85c" />
 
 pseudocode of code - Player Stats
 <img width="1021" height="641" alt="image" src="https://github.com/user-attachments/assets/46f627a6-6aca-47e2-ae4b-5f34a632d773" />
