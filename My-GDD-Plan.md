@@ -31,6 +31,7 @@ _**Stretch Goal**_
 <img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
 
 Flow Chart
+<img width="634" height="827" alt="image" src="https://github.com/user-attachments/assets/14317f52-d2e9-4091-92a5-fe1a8388f9ea" />
 
 pseudocode of code - Player Stats
 <img width="1021" height="641" alt="image" src="https://github.com/user-attachments/assets/46f627a6-6aca-47e2-ae4b-5f34a632d773" />
