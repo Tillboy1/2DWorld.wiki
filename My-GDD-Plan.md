@@ -66,7 +66,7 @@ Flow Chart
 
 pseudocode of code - Camera Movement
 <img width="1650" height="213" alt="image" src="https://github.com/user-attachments/assets/39729ea0-7740-49f8-bbdc-85bd3049bb20" />
-Variables
+once again I placed all the variables at the top of the script to make them easy to find
 
 <img width="837" height="789" alt="image" src="https://github.com/user-attachments/assets/88c18214-2d0a-4878-b637-143aca471131" />
 Moving camera is sets by void update which allows the camera to move over the course of the frames using a lerp to make the movement smooth to follow the player
