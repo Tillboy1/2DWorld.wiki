@@ -69,17 +69,17 @@ pseudocode of code - Camera Movement
 Variables
 
 <img width="837" height="789" alt="image" src="https://github.com/user-attachments/assets/88c18214-2d0a-4878-b637-143aca471131" />
-Moving camera
+Moving camera is sets by void update which allows the camera to move over the course of the frames using a lerp to make the movement smooth to follow the player
 
 <img width="1648" height="344" alt="image" src="https://github.com/user-attachments/assets/f63a4084-442c-47ec-ac11-10d61b1b9447" />
-Multiplayer Cam / entering new area
+the change state function is used for being a multiplayer camera this is activated by the camera manager while the entering new area function uses the player manager to set the name for it to use
 
 Room Directors
 <img width="1622" height="654" alt="image" src="https://github.com/user-attachments/assets/e447fbf6-67c5-48e6-809c-183d81418558" />
-on trigger enter
+on trigger enter allows the players to be detected as they enter the area this also sets the flow camera so i can add the area to the location text
 
 <img width="1462" height="416" alt="image" src="https://github.com/user-attachments/assets/c96e57b6-17c3-49f4-8453-d04b8af09c10" />
-sending info to camera
+this uses sends info to camera to where it can move and where it is unable to move to.
 
 
 Flow Chart
