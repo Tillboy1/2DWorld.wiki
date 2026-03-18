@@ -65,6 +65,9 @@ this also contains the bind ability that allows the player to heal using a integ
 Coroutines through IEnumerator. which means the code can be set to happen after a point beyond the next frame making it more easily to make more complex systems like the visual of death then respawning after a set time in this case after yield return new by using wait for seconds to allow the separation of the actions required 
 
 Flow Chart
+<img width="791" height="1690" alt="image" src="https://github.com/user-attachments/assets/d7cc988b-b496-4a0b-86fc-cb0588e36a7b" />
+<img width="791" height="1690" alt="image" src="https://github.com/user-attachments/assets/d7cc988b-b496-4a0b-86fc-cb0588e36a7b" />
+
 
 pseudocode of code - Camera Movement
 <img width="1650" height="213" alt="image" src="https://github.com/user-attachments/assets/39729ea0-7740-49f8-bbdc-85bd3049bb20" />
