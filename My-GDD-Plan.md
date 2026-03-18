@@ -86,10 +86,10 @@ Flow Chart
 
 pseudocode of code - Enemy AI
 <img width="1541" height="636" alt="image" src="https://github.com/user-attachments/assets/6a5649da-6521-479b-a6a1-612cbc10b788" />
-Enums and variables
+I created Enums to allow the level designers to show the attacks required. this also includes variables using headers to separate the variables for ease of use
 
 <img width="1614" height="595" alt="image" src="https://github.com/user-attachments/assets/563d2d14-210e-4887-b0f3-698b716affae" />
-Closest player function 
+Closest player function allows the enemy to find the closest player so they can focus on them to attack this is primarily to stop single locking where the enemy focuses on one target and doesn't 
 
 <img width="1628" height="354" alt="image" src="https://github.com/user-attachments/assets/791f04cb-b3f7-4b4b-b21a-780e0ee9b7dd" />
 these are the damaged base parts of the enemy which allows for the defeat of enemies while also using the virtual modifier to allow inherited enemies can customise there damage and death for example the area enemy drop currency when they die 
