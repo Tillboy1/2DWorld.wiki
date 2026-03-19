@@ -2,67 +2,6 @@ planning of game aspects:
 
 
 ```cs
-    public void MoveInput(InputAction.CallbackContext context)
-    {
-        m_moveAmt = context.ReadValue<Vector2>();
-    }
-
-    public void JumpInput(InputAction.CallbackContext context)
-    {
-        if (context.started)
-        {
-            isHeldJump = true;
-        }
-        if (context.performed)
-        {
-            isHeldJump = false;
-        }
-        isjumpHeld = context.ReadValue<float>() > 0;
-    }
-
-    public void Walking()
-    {
-        rb.position = new Vector2(rb.position.x + (m_moveAmt.x * moveSpeed), rb.position.y);
-    }
-    public void Climbing()
-    {
-        Debug.Log("Climbing");
-
-        if (isjumpHeld)
-        {
-            Debug.Log("Letting Go");
-
-            isClimbing = false;
-            StillClimbing = false;
-        }
-
-        isOnGround = Groundcheck(1f);
-        if (isOnGround && m_moveAmt.y != 0)
-        {
-            Debug.Log("Start Climbing");
-            rb.position = new Vector2(rb.position.x, rb.position.y + (m_moveAmt.y * ClimbSpeed));
-            StillClimbing = true;
-        }
-        else if (StillClimbing && m_moveAmt.y != 0)
-        {
-            Debug.Log("Continue Climbing");
-
-            rb.position = new Vector2(rb.position.x, rb.position.y + (m_moveAmt.y * ClimbSpeed));
-            if (isjumpHeld && 0 != m_moveAmt.x)
-            {
-                isClimbing = false;
-                StillClimbing = false;
-            }
-        }
-        else if (isOnGround && 0 != m_moveAmt.x)
-        {
-            Debug.Log("Walked Away");
-
-            isClimbing = false;
-            StillClimbing = false;
-        }
-    }
-
     public bool Groundcheck(float Length)
     {
         RaycastHit2D hit;
@@ -263,8 +202,88 @@ the jump part of the scripts uses a raycast to find if there is a object with th
 so the player can only jump when on a piece of ground or platform this stops the player repeatedly clicking space to fly
 also used is a coroutine which is started at the end to make sure there is no accidental multi jumps between the first click and the ray cast leaving the ground
 
+
+```cs
+    public void MoveInput(InputAction.CallbackContext context)
+    {
+        m_moveAmt = context.ReadValue<Vector2>();
+    }
+
+    public void JumpInput(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            isHeldJump = true;
+        }
+        if (context.performed)
+        {
+            isHeldJump = false;
+        }
+        isjumpHeld = context.ReadValue<float>() > 0;
+    }
+
+    public void Walking()
+    {
+        rb.position = new Vector2(rb.position.x + (m_moveAmt.x * moveSpeed), rb.position.y);
+    }
+    public void Climbing()
+    {
+        Debug.Log("Climbing");
+
+        if (isjumpHeld)
+        {
+            Debug.Log("Letting Go");
+
+            isClimbing = false;
+            StillClimbing = false;
+        }
+
+        isOnGround = Groundcheck(1f);
+        if (isOnGround && m_moveAmt.y != 0)
+        {
+            Debug.Log("Start Climbing");
+            rb.position = new Vector2(rb.position.x, rb.position.y + (m_moveAmt.y * ClimbSpeed));
+            StillClimbing = true;
+        }
+        else if (StillClimbing && m_moveAmt.y != 0)
+        {
+            Debug.Log("Continue Climbing");
+
+            rb.position = new Vector2(rb.position.x, rb.position.y + (m_moveAmt.y * ClimbSpeed));
+            if (isjumpHeld && 0 != m_moveAmt.x)
+            {
+                isClimbing = false;
+                StillClimbing = false;
+            }
+        }
+        else if (isOnGround && 0 != m_moveAmt.x)
+        {
+            Debug.Log("Walked Away");
+
+            isClimbing = false;
+            StillClimbing = false;
+        }
+    }
+```
+
 <img width="1324" height="623" alt="image" src="https://github.com/user-attachments/assets/624c7faf-c76c-4362-9bfc-8be7bec6fa8f" />
 inputs and basic left right movement which used the inputaction.callbackcontext so then I can have it interact with unity's 'new' input system to make game inputs easier to add more controllers input like the controller on the arcade machine
+
+```cs
+    public bool Groundcheck(float Length)
+    {
+        RaycastHit2D hit;
+
+        hit = Physics2D.Raycast(this.transform.position, Vector2.down, Length, groundMask);
+        Debug.DrawRay(this.transform.position, Vector2.down, Color.red);
+        
+        return hit;
+    }
+    public void ReturnToStable()
+    {
+        this.transform.position = LastStableGround;
+    }
+```
 
 <img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
 its the ray cast stated in the jump script above
