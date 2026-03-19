@@ -904,19 +904,180 @@ this uses sends info to camera to where it can move and where it is unable to mo
 Flow Chart
 
 pseudocode of code - Enemy AI
-<img width="1541" height="636" alt="image" src="https://github.com/user-attachments/assets/6a5649da-6521-479b-a6a1-612cbc10b788" />
+
+```cs
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum AttackDirection
+{
+    Horizontal,
+    Vierical,
+    Diagonals,
+    DiagonalUpwardsOnly,
+    DiagonalDownwardsOnly,
+    SurroundingArea
+}
+public enum AttackType
+{
+    Melee,                  // attack at a close range
+    RangedThrown,           // range with a arc
+    RangedShot,             // range with a direct shot
+    SarroundingArea,        // damages nearby players
+    Emmiting,               // used for calling in stuff like spikes in the ground
+    summoning,              // calling in other enemies mainly used by bosses
+}
+
+public class Enemies : MonoBehaviour
+{
+    [Header("basic Info")]
+    public string EnemyName;
+    [TextArea(15, 20)]
+    public string description;
+
+    public int id;
+    public Sprite EnemySprite;
+
+    //[Header("Animaton in sprite")]
+    //public anim holds the animator
+
+    [Header("health")]
+    public int currentHealth;
+    public int maxHealth;
+    public bool Sheild;
+
+    [Header("Combat Stats")]
+    public int amountOfAttacks;
+
+    public float attackSpeed;
+
+    public AttacksSlots[] attacksPossible;
+
+    [Header("Movement")]
+    public GameObject TargetGO;
+    public List<GameObject> Players;
+    public float distToPoint;
+    public float speed;
+
+```
+
 I created Enums to allow the level designers to show the attacks required. this also includes variables using headers to separate the variables for ease of use
 
-<img width="1614" height="595" alt="image" src="https://github.com/user-attachments/assets/563d2d14-210e-4887-b0f3-698b716affae" />
+```cs
+public void ClosesestPlayer()
+{
+    float TempPlayerDistances = 1000000000;
+    if (Players.Count > 0)
+    {
+        distToPoint = Vector2.Distance(transform.position, Players[0].transform.position);
+        TargetGO = Players[0];
+    }
+    else
+    {
+        Debug.Log("player more");
+        distToPoint = Vector2.Distance(transform.position, Players[0].transform.position);
+        TargetGO = Players[0];
+        for (int i = 0; i < Players.Count; i++)
+        {
+            TempPlayerDistances = Vector2.Distance(transform.position, Players[i].transform.position);
+            if (TempPlayerDistances < distToPoint)
+            {
+                distToPoint = TempPlayerDistances;
+                TargetGO = Players[i];
+            }
+            if (TempPlayerDistances == distToPoint)
+            {
+                Debug.Log("Same");
+            }
+        }
+    }
+}
+```
+
 Closest player function allows the enemy to find the closest player so they can focus on them to attack this is primarily to stop single locking where the enemy focuses on one target and doesn't 
 
-<img width="1628" height="354" alt="image" src="https://github.com/user-attachments/assets/791f04cb-b3f7-4b4b-b21a-780e0ee9b7dd" />
+```cs
+
+    public virtual void TakeDamage(int Damage)
+    {
+        if (currentHealth - Damage <= 0)
+        {
+            currentHealth -= Damage;
+            Die();
+        }
+        else
+        {
+            currentHealth -= Damage;
+        }
+    }
+
+    public virtual void Die()
+    {
+        this.gameObject.SetActive(false);
+    }
+}
+```
+
 these are the damaged base parts of the enemy which allows for the defeat of enemies while also using the virtual modifier to allow inherited enemies can customise there damage and death for example the area enemy drop currency when they die 
 
-<img width="1624" height="622" alt="image" src="https://github.com/user-attachments/assets/61ed767a-896d-43cc-9b06-ed56fd7e5780" />
+```cs
+public class Attacklist
+{
+    public string Name;
+    public string Description;
+    public int Id;
+    public Sprite ImageSprite;
+
+    public int healthCurrent;
+    public int healthMax;
+    public bool Sheild;
+
+    public int amountOfAttacks;
+
+    public float attackSpeed;
+    public float attackRange;
+
+    public AttacksSlots[] AttacksPossible;
+
+    public Attacklist(Enemies enemy)
+    {
+        Name = enemy.EnemyName;
+        Description = enemy.description;
+        Id = enemy.id;
+        ImageSprite = enemy.EnemySprite;
+
+        healthCurrent = enemy.currentHealth;
+        healthMax = enemy.maxHealth;
+        Sheild = enemy.Sheild;
+
+        amountOfAttacks = enemy.amountOfAttacks;
+        attackSpeed = enemy.attackSpeed;
+        AttacksPossible = enemy.attacksPossible;
+
+        AttacksPossible = new AttacksSlots[AttacksPossible.Length];
+    }
+}
+```
+
 showing attack list this makes it so the attack slots appear in the inspector so any level designers can easily change mechanics of the player
 
-<img width="1624" height="234" alt="image" src="https://github.com/user-attachments/assets/4eb66eca-f4d4-4832-a50f-53fecce7cf46" />
+```cs
+
+[Serializable]
+public class AttacksSlots
+{
+    public AttackDirection direction;
+    public AttackType attackType;
+    public GameObject prefab;
+
+    public float AttackRange;
+
+    public int attackDamageMin;
+    public int attackDamageMax;
+}
+```
+
 Creating Attacks Slots I used a class to make it into a separate variable which allows for the quick production of attacks later on
 
 Flow Chart
