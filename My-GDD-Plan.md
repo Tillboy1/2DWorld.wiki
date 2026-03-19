@@ -1,7 +1,6 @@
 planning of game aspects:
 
 ```
-
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField]
@@ -174,6 +173,7 @@ public class PlayerMovement : MonoBehaviour
     }
 }
 ```
+
 <img width="2360" height="1640" alt="image" src="https://github.com/user-attachments/assets/38c92059-8d19-4b12-9672-3e0e69c3ea6d" />
 made a layout for the first area design this helped streamline the process of figuring out the locations of objects as well as desired mechanics like the breakable walls, rest locations, Switches, Doorways, enemy spawn locations as well as spike locations
 
