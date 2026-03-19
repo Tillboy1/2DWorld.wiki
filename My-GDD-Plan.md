@@ -217,22 +217,338 @@ Flow Chart
 <img width="1173" height="844" alt="image" src="https://github.com/user-attachments/assets/19b5ca1a-4a81-4eb0-ab66-1a2ef2b3c85c" />
 
 pseudocode of code - Player Stats
+
+```cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerStats : MonoBehaviour
+{
+    private GameObject TestSpawnLocation;
+    public Vector2 lastRestLocation;
+
+    [Header("UI")]
+    public bool UIOpen;
+
+    [Header("Health")]
+    public float CurrentHealth;
+    public float maxHealth;
+    public float tempHealth = 0;
+
+    public bool interacting;
+    private bool ableToInteract = true;
+
+    [Header("Inventory")]
+    public InventoryObject inventory;
+
+    public int worldWideCurrency;
+    public int worldWideMaxCurrency;
+
+    public int[] LocalCurrency = new int[2];
+    public int localCurrencyMax;
+
+    [Header("Combat")]
+    public AttackArea attackArea;
+    public float attackOfSet;
+    public int damage;
+    private bool AbleToAttack = true;
+
+    public bool AbleToMove = true;
+    public bool currentlyDead = false;
+    public bool IsResting;
+
+    [Header("Focus")]
+    public float focusAmount;
+    public float MaxFocus = 100;
+    public int focusOnHit = 10;
+
+    public float FocusTaken = 70;
+    public int HealingAmount;
+    public bool AbilityReady = false;
+
+    [Header("Shell")]
+    public ShellDesigns CurrentShell;
+    public ShellDesigns[] ShellsUnlocked;
+
+    private Vector2 m_moveAmt;
+    private Rigidbody2D m_rigidbodyb;
+
+```
+
 <img width="1021" height="641" alt="image" src="https://github.com/user-attachments/assets/46f627a6-6aca-47e2-ae4b-5f34a632d773" />
 All the variables are placed in the same space with headers to separate them in the inspector
+
+```cs
+private void Awake()
+{
+    m_rigidbodyb = GetComponent<Rigidbody2D>();
+
+    TestSpawnLocation = GameObject.FindGameObjectWithTag("TestUsage");
+    if (TestSpawnLocation != null)
+    {
+        this.transform.position = TestSpawnLocation.transform.position;
+    }
+    else
+    {
+        this.transform.position = lastRestLocation;
+    }
+}
+public void Start()
+{
+    CurrentHealth = maxHealth;
+}
+```
 
 <img width="1647" height="348" alt="image" src="https://github.com/user-attachments/assets/4085438e-7b7d-49f1-84cd-aa1cf39d157e" />
 Gets all the objects and private variables I also used the find first gameobject with tag to make it quick to test the information
 
+```cs
+public void Focus(InputAction.CallbackContext context)
+{
+    if(focusAmount >= 75)
+    {
+        if(CurrentHealth + HealingAmount > maxHealth)
+        {
+            CurrentHealth = maxHealth;
+        }
+        else
+        {
+            CurrentHealth += HealingAmount;
+        }
+        PlayerManager.instance.LoadMasks();
+        PlayerManager.instance.LoadFocus();
+    }
+}
+public void Interact(InputAction.CallbackContext context)
+{
+    if (ableToInteract == true)
+    {
+        interacting = context.ReadValueAsButton();
+    }
+}
+public void Direction(InputAction.CallbackContext context)
+{
+    if (!currentlyDead)
+    {
+        m_moveAmt = context.ReadValue<Vector2>();
+        Direction();
+    }
+}
+```
+
 <img width="1618" height="606" alt="image" src="https://github.com/user-attachments/assets/fd08bdde-6433-4303-b299-25777613ff16" />
 these comprise of inputs from the player using the new input system which uses unity events via the use of callbackcontext which just makes it more reconfigurable for keybinds.
  
+```cs
+public void OpenMap(InputAction.CallbackContext context)
+{
+    if (!UIOpen)
+    {
+        UIOpen = true;
+        PlayerManager.instance.Map();
+        AbleToMove = false;
+    }
+    else
+    {
+        UIOpen = false;
+        PlayerManager.instance.CloseUI();
+        AbleToMove = true;
+    }
+}
+public void CharacterMenuBTN(InputAction.CallbackContext context)
+{
+    if (!UIOpen)
+    {
+        UIOpen = true;
+        PlayerManager.instance.CharacterMenu();
+        AbleToMove = false;
+    }
+    else
+    {
+        UIOpen = false;
+        PlayerManager.instance.CloseUI();
+        AbleToMove = true;
+    }
+
+}
+public void OpenMenu(InputAction.CallbackContext context)
+{
+    PlayerManager.instance.Menu(this.gameObject);
+    AbleToMove = false;
+}
+```
+
 <img width="1625" height="631" alt="image" src="https://github.com/user-attachments/assets/0a120a56-a2c4-4069-b9a1-ce8b4bcbcd6d" />
 these lines of code primarily are used to display UI as required while also making the inputs be multifunctional to reduce for amount of keybind overall required which is essential for controller and arcade implementation
+
+```cs
+public void Direction()
+{
+    if (m_moveAmt.x != 0 && m_moveAmt.y != 0) // Diagonals
+    {
+        attackArea.transform.localPosition = new Vector3(attackOfSet * m_moveAmt.x, attackOfSet * m_moveAmt.y);
+
+        if(m_moveAmt.x > 0) // 
+        {
+            this.transform.rotation = new Quaternion(this.transform.rotation.x, 0, this.transform.rotation.z, 0);
+        }
+        if(m_moveAmt.x < 0)
+        {
+            this.transform.rotation = new Quaternion(this.transform.rotation.x, 180, this.transform.rotation.z, 0);
+        }
+    }
+    else if (m_moveAmt.x == 0 && m_moveAmt.y != 0) /// Looking Up
+    {
+        //attackArea.transform.localPosition = new Vector3(0, attackOfSet);
+
+        attackArea.transform.localPosition = new Vector3(0, attackOfSet * m_moveAmt.y);
+    }
+    else // Looking strait Forward
+    {
+        attackArea.transform.localPosition = new Vector3(attackOfSet, 0);
+    }
+
+    if (m_moveAmt.x > 0 && m_moveAmt.y == 0) // Looking Right
+    {
+        this.transform.rotation = new Quaternion(this.transform.rotation.x, 0, this.transform.rotation.z, 0);
+    }
+    else if (m_moveAmt.x < 0 && m_moveAmt.y == 0) // Looking Left
+    {
+        this.transform.rotation = new Quaternion(this.transform.rotation.x, 180, this.transform.rotation.z, 0);
+    }
+}
+public void Interacted()
+{
+    interacting = false;
+    ableToInteract = false;
+    StartCoroutine(WaitReact());
+}
+```
 
 <img width="1619" height="639" alt="image" src="https://github.com/user-attachments/assets/16d0a9eb-8569-4470-8d0e-a90c57ce3712" />
 Functional aspects of the already mentioned scripts shown above. these primarily use the players inputs to show the direction by manipulating the sprite using the rotation as well as changing the location of the area for the attack area for the combat
 
 this also shows the area to interact which is primarily used by other scripts to allow for the all player inputs be centralised on the player which was vital due to the multiplayer aspects.
+
+```cs
+public void DealDamage(InputAction.CallbackContext context)
+{
+    
+    List<GameObject> attackAreaObject = this.GetComponentInChildren<AttackArea>().Attackobject;
+
+    for (int i = 0; i < attackAreaObject.Count; i++)
+    {
+        if (attackAreaObject[i].transform.GetComponent<Enemies>())
+        {
+            if (AbleToAttack)
+            {
+                attackAreaObject[i].transform.GetComponent<Enemies>().TakeDamage(damage);
+
+                // Soul Focus
+                if(focusAmount + focusOnHit >= MaxFocus)
+                {
+                    focusAmount = MaxFocus;
+                }
+                else
+                {
+                    focusAmount += focusOnHit;
+                }
+
+                if (focusAmount >= FocusTaken)
+                {
+                    AbilityReady = true;
+                }
+                PlayerManager.instance.LoadFocus();
+
+                //Reset Attacks
+                AbleToAttack = false;
+                StartCoroutine(WaitAttack());
+            }
+        }
+        else if (attackAreaObject[i].transform.GetComponent<BreakableWall>())
+        {
+            if (AbleToAttack)
+            {
+                attackAreaObject[i].transform.GetComponent<BreakableWall>().TakeDamage();
+                AbleToAttack = false;
+                StartCoroutine(WaitAttack());
+            }
+        }
+        else if (attackAreaObject[i].transform.GetComponent<InteractableBase>())
+        {
+            if (AbleToAttack && attackAreaObject[i].transform.GetComponent<InteractableBase>().hitToInteract)
+            {
+                attackAreaObject[i].transform.GetComponent<InteractableBase>().Interact();
+                AbleToAttack = false;
+                StartCoroutine(WaitAttack());
+            }
+        }
+        else if (attackAreaObject[i].transform.GetComponent<HitLever>())
+        {
+            if (AbleToAttack)
+            {
+                attackAreaObject[i].transform.GetComponent<HitLever>().Interact();
+                AbleToAttack = false;
+                StartCoroutine(WaitAttack());
+            }
+        }
+    }
+
+    StartCoroutine(AttackAn());
+}
+public void TakeDamage(float damage)
+{
+    Debug.Log("Take Damage");
+    if (tempHealth > 0)
+    {
+        if(tempHealth - damage < 0)
+        {
+            Debug.Log("spillover");
+            float tempint = damage - tempHealth;
+
+            tempHealth = 0;
+            Debug.Log(damage + " = " + tempint);
+            damage = tempint;
+        }
+        else if(tempHealth - damage == 0)
+        {
+            tempHealth = 0;
+            damage = 0;
+        }
+        else
+        {
+            Debug.Log("tempHealth Damage");
+
+            float tempint = tempHealth - damage;
+
+            tempHealth -= tempint;
+            damage = 0;
+        }
+    }
+
+    if (CurrentHealth - damage > 0)
+    {
+        CurrentHealth -= damage;
+        PlayerManager.instance.LoadMasks();
+    }
+    else
+    {
+        CurrentHealth = 0;
+        PlayerManager.instance.LoadMasks();
+        Die();
+    }
+}
+private void Die()
+{
+    currentlyDead = true;
+    this.GetComponent<SpriteRenderer>().color = Color.black;
+    Debug.Log("Death Animation");
+
+    StartCoroutine(DeathCo());
+}
+```
 
 <img width="810" height="1416" alt="image" src="https://github.com/user-attachments/assets/06d3778a-72b4-4a67-85e0-cc695ab28ba8" />
 Combat focused this second constrains the use of the before mentioned use of the input system using callbackcontext to make the input be easy to implement. 
@@ -242,6 +558,39 @@ while also using the inheritance system built into unity to make it possible to 
 damage uses the popularised game mechanic of temporary hp meaning unable to be returned by normal mechanics able to the player while also using this as a possibility to express the ability to overspill to deal more damage to the base health if the damage is over the temp hp amount which at the current time of typing this is still in testing as shown by the debug statements while also using the coroutines shown later to display other aspects like the death animation and respawning
 
 this also contains the bind ability that allows the player to heal using a integer  variable to limit the uses of this to stop the player from eternally healing
+
+```cs
+IEnumerator WaitReact()
+{
+    yield return new WaitForSeconds(.3f);
+
+    ableToInteract = true;
+}
+IEnumerator WaitAttack()
+{
+    yield return new WaitForSeconds(.3f);
+
+    AbleToAttack = true;
+}
+IEnumerator DeathCo()
+{
+    yield return new WaitForSeconds(2);
+
+    currentlyDead = false;
+
+    CurrentHealth = maxHealth;
+    this.transform.position = lastRestLocation;
+
+    this.GetComponent<SpriteRenderer>().color = Color.white;
+    PlayerManager.instance.LoadMasks();
+}
+IEnumerator AttackAn()
+{
+    attackArea.AttackShow.SetActive(true);
+    yield return new WaitForSeconds(0.3f);
+    attackArea.AttackShow.SetActive(false);
+}
+```
 
 <img width="1628" height="576" alt="image" src="https://github.com/user-attachments/assets/7f25c0fc-8224-4b63-a2b9-685db2fdaef0" />
 Coroutines through IEnumerator. which means the code can be set to happen after a point beyond the next frame making it more easily to make more complex systems like the visual of death then respawning after a set time in this case after yield return new by using wait for seconds to allow the separation of the actions required 
