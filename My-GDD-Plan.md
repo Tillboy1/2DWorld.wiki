@@ -1,6 +1,6 @@
 planning of game aspects:
 
-```
+```cs
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField]
