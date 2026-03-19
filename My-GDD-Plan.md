@@ -211,7 +211,7 @@ _**Stretch Goal**_
     }
 ```
 
-Climbing script has 3 parts one to start climbing one to continue climbing and another to stop climbing by jumping
+it checks if the player is next to a climbable wall if so i then checks if the player uses 'w' or 's' with 'w' it moves the player with a boost due to pushing of the ground to start climbing once it does so it checks if the player is still pushing to continue climbing and if the player ever clicks the 'jump' key it lets go and sends the player flying in the direction their facing
 
 Flow Chart
 <img width="1173" height="844" alt="image" src="https://github.com/user-attachments/assets/19b5ca1a-4a81-4eb0-ab66-1a2ef2b3c85c" />
