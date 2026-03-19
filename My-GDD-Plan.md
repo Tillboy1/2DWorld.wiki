@@ -133,70 +133,6 @@ I used fixed update so then differing fps between computers will not increase or
     }
 ```
 
-
-```cs
-    public void MoveInput(InputAction.CallbackContext context)
-    {
-        m_moveAmt = context.ReadValue<Vector2>();
-    }
-
-    public void JumpInput(InputAction.CallbackContext context)
-    {
-        if (context.started)
-        {
-            isHeldJump = true;
-        }
-        if (context.performed)
-        {
-            isHeldJump = false;
-        }
-        isjumpHeld = context.ReadValue<float>() > 0;
-    }
-
-    public void Walking()
-    {
-        rb.position = new Vector2(rb.position.x + (m_moveAmt.x * moveSpeed), rb.position.y);
-    }
-    public void Climbing()
-    {
-        Debug.Log("Climbing");
-
-        if (isjumpHeld)
-        {
-            Debug.Log("Letting Go");
-
-            isClimbing = false;
-            StillClimbing = false;
-        }
-
-        isOnGround = Groundcheck(1f);
-        if (isOnGround && m_moveAmt.y != 0)
-        {
-            Debug.Log("Start Climbing");
-            rb.position = new Vector2(rb.position.x, rb.position.y + (m_moveAmt.y * ClimbSpeed));
-            StillClimbing = true;
-        }
-        else if (StillClimbing && m_moveAmt.y != 0)
-        {
-            Debug.Log("Continue Climbing");
-
-            rb.position = new Vector2(rb.position.x, rb.position.y + (m_moveAmt.y * ClimbSpeed));
-            if (isjumpHeld && 0 != m_moveAmt.x)
-            {
-                isClimbing = false;
-                StillClimbing = false;
-            }
-        }
-        else if (isOnGround && 0 != m_moveAmt.x)
-        {
-            Debug.Log("Walked Away");
-
-            isClimbing = false;
-            StillClimbing = false;
-        }
-    }
-```
-
 <img width="2062" height="893" alt="image" src="https://github.com/user-attachments/assets/0b6067f7-133e-46ce-b270-2366911e8fa0" />
 the jump part of the scripts uses a raycast to find if there is a object with the ground layer mask on the object. 
 so the player can only jump when on a piece of ground or platform this stops the player repeatedly clicking space to fly
@@ -283,6 +219,12 @@ inputs and basic left right movement which used the inputaction.callbackcontext 
     {
         this.transform.position = LastStableGround;
     }
+    IEnumerator DelayedJump()
+    {
+        yield return new WaitForSeconds(.15f);
+        canJumpAgain = true;
+    }
+}
 ```
 
 <img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
