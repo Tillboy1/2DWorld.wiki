@@ -182,7 +182,6 @@ public class PlayerMovement : MonoBehaviour
     }
 ```
 
-<img width="1785" height="1316" alt="image" src="https://github.com/user-attachments/assets/00183688-e89e-40f6-967e-bc139883f603" />
 this also holds the public variables to make it easy to change any variable names and keeps them in groups for ease of reading
 
 I use a instance system to make it so each spawned player will get there own camera which also sets the current camera into the code this is useful for the flow camera script following the player so the player can add data to the follow camera
