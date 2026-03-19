@@ -162,6 +162,43 @@ also used is a coroutine which is started at the end to make sure there is no ac
     {
         rb.position = new Vector2(rb.position.x + (m_moveAmt.x * moveSpeed), rb.position.y);
     }
+```
+
+<img width="1324" height="623" alt="image" src="https://github.com/user-attachments/assets/624c7faf-c76c-4362-9bfc-8be7bec6fa8f" />
+inputs and basic left right movement which used the inputaction.callbackcontext so then I can have it interact with unity's 'new' input system to make game inputs easier to add more controllers input like the controller on the arcade machine
+
+```cs
+    public bool Groundcheck(float Length)
+    {
+        RaycastHit2D hit;
+
+        hit = Physics2D.Raycast(this.transform.position, Vector2.down, Length, groundMask);
+        Debug.DrawRay(this.transform.position, Vector2.down, Color.red);
+        
+        return hit;
+    }
+    public void ReturnToStable()
+    {
+        this.transform.position = LastStableGround;
+    }
+    IEnumerator DelayedJump()
+    {
+        yield return new WaitForSeconds(.15f);
+        canJumpAgain = true;
+    }
+}
+```
+
+<img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
+its the ray cast stated in the jump script above
+
+sets the location of the player mainly used for spikes
+
+this is the coroutine made from ienumerator that allows the delay of a command after the yeild which uses the wait for second
+
+_**Stretch Goal**_
+
+```cs
     public void Climbing()
     {
         Debug.Log("Climbing");
@@ -202,39 +239,6 @@ also used is a coroutine which is started at the end to make sure there is no ac
     }
 ```
 
-<img width="1324" height="623" alt="image" src="https://github.com/user-attachments/assets/624c7faf-c76c-4362-9bfc-8be7bec6fa8f" />
-inputs and basic left right movement which used the inputaction.callbackcontext so then I can have it interact with unity's 'new' input system to make game inputs easier to add more controllers input like the controller on the arcade machine
-
-```cs
-    public bool Groundcheck(float Length)
-    {
-        RaycastHit2D hit;
-
-        hit = Physics2D.Raycast(this.transform.position, Vector2.down, Length, groundMask);
-        Debug.DrawRay(this.transform.position, Vector2.down, Color.red);
-        
-        return hit;
-    }
-    public void ReturnToStable()
-    {
-        this.transform.position = LastStableGround;
-    }
-    IEnumerator DelayedJump()
-    {
-        yield return new WaitForSeconds(.15f);
-        canJumpAgain = true;
-    }
-}
-```
-
-<img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
-its the ray cast stated in the jump script above
-
-sets the location of the player mainly used for spikes
-
-this is the coroutine made from ienumerator that allows the delay of a command after the yeild which uses the wait for second
-
-_**Stretch Goal**_
 <img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
 Climbing script has 3 parts one to start climbing one to continue climbing and another to stop climbing by jumping
 
