@@ -1,29 +1,5 @@
 planning of game aspects:
 
-
-```cs
-    public bool Groundcheck(float Length)
-    {
-        RaycastHit2D hit;
-
-        hit = Physics2D.Raycast(this.transform.position, Vector2.down, Length, groundMask);
-        Debug.DrawRay(this.transform.position, Vector2.down, Color.red);
-        
-        return hit;
-    }
-    public void ReturnToStable()
-    {
-        this.transform.position = LastStableGround;
-    }
-
-    IEnumerator DelayedJump()
-    {
-        yield return new WaitForSeconds(.15f);
-        canJumpAgain = true;
-    }
-}
-```
-
 <img width="2360" height="1640" alt="image" src="https://github.com/user-attachments/assets/38c92059-8d19-4b12-9672-3e0e69c3ea6d" />
 made a layout for the first area design this helped streamline the process of figuring out the locations of objects as well as desired mechanics like the breakable walls, rest locations, Switches, Doorways, enemy spawn locations as well as spike locations
 
@@ -93,7 +69,6 @@ I use a instance system to make it so each spawned player will get there own cam
     }
 ```
 
-<img width="2084" height="347" alt="image" src="https://github.com/user-attachments/assets/d43e1448-2341-488e-88e7-7e55a29b2576" />
 I used fixed update so then differing fps between computers will not increase or reduce the amount of movement and jump speed from the players perspective which could make the game unplayable
 
 
@@ -133,7 +108,6 @@ I used fixed update so then differing fps between computers will not increase or
     }
 ```
 
-<img width="2062" height="893" alt="image" src="https://github.com/user-attachments/assets/0b6067f7-133e-46ce-b270-2366911e8fa0" />
 the jump part of the scripts uses a raycast to find if there is a object with the ground layer mask on the object. 
 so the player can only jump when on a piece of ground or platform this stops the player repeatedly clicking space to fly
 also used is a coroutine which is started at the end to make sure there is no accidental multi jumps between the first click and the ray cast leaving the ground
@@ -164,7 +138,6 @@ also used is a coroutine which is started at the end to make sure there is no ac
     }
 ```
 
-<img width="1324" height="623" alt="image" src="https://github.com/user-attachments/assets/624c7faf-c76c-4362-9bfc-8be7bec6fa8f" />
 inputs and basic left right movement which used the inputaction.callbackcontext so then I can have it interact with unity's 'new' input system to make game inputs easier to add more controllers input like the controller on the arcade machine
 
 ```cs
@@ -189,7 +162,6 @@ inputs and basic left right movement which used the inputaction.callbackcontext 
 }
 ```
 
-<img width="1274" height="596" alt="image" src="https://github.com/user-attachments/assets/4a5f8bfd-fb01-461a-85fb-d02a43eab6e1" />
 its the ray cast stated in the jump script above
 
 sets the location of the player mainly used for spikes
@@ -239,7 +211,6 @@ _**Stretch Goal**_
     }
 ```
 
-<img width="1235" height="1005" alt="image" src="https://github.com/user-attachments/assets/35e87867-b88b-46bf-953c-8cc9d93cfe14" />
 Climbing script has 3 parts one to start climbing one to continue climbing and another to stop climbing by jumping
 
 Flow Chart
