@@ -831,14 +831,73 @@ public void EnteringNewArea(string area)
 } 
 ```
 
-<img width="1648" height="344" alt="image" src="https://github.com/user-attachments/assets/f63a4084-442c-47ec-ac11-10d61b1b9447" />
 the change state function is used for being a multiplayer camera this is activated by the camera manager while the entering new area function uses the player manager to set the name for it to use
 
 Room Directors
-<img width="1622" height="654" alt="image" src="https://github.com/user-attachments/assets/e447fbf6-67c5-48e6-809c-183d81418558" />
+
+```cs
+using UnityEngine;
+
+[RequireComponent(typeof(BoxCollider2D))]
+public class CameraLimiter : MonoBehaviour
+{
+    [Header("LocationDetails")]
+    public string AreaName;
+
+    [Header("Direction Exemption")]
+    public bool north;
+    public bool east;
+    public bool south;
+    public bool west;
+
+    [Header("Size Of Space")]
+    public Vector2 sizeCapasity;
+    public Vector3 areaOfset;
+
+    public void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.GetComponent<PlayerMovement>())
+        {
+            
+            FlowCamera holder = other.GetComponent<PlayerMovement>().CurrentCamera;
+            
+            if (holder.GetComponentInChildren<Camera>() != null && holder.transform.GetChild(0).CompareTag("MainCamera"))
+            {
+                var flowcamholder = holder.GetComponent<FlowCamera>();
+
+                EnteringArea(flowcamholder);
+            }
+        }
+    }
+```
+
 on trigger enter allows the players to be detected as they enter the area this also sets the flow camera so i can add the area to the location text
 
-<img width="1462" height="416" alt="image" src="https://github.com/user-attachments/assets/c96e57b6-17c3-49f4-8453-d04b8af09c10" />
+```cs
+
+    public void EnteringArea(FlowCamera flowcamholder)
+    {
+        //Decides if the screen needs to be shown
+        if (flowcamholder.currentAreaName != AreaName)
+        {
+            flowcamholder.EnteringNewArea(AreaName);
+        }
+        else
+        {
+            flowcamholder.currentAreaName = AreaName;
+        }
+
+        flowcamholder.locationsSpace = sizeCapasity;
+        flowcamholder.roomOfset = areaOfset;
+
+        flowcamholder.limmitNorth = north;
+        flowcamholder.limmitEast = east;
+        flowcamholder.limmitSouth = south;
+        flowcamholder.limmitWest = west;
+    }
+}
+```
+
 this uses sends info to camera to where it can move and where it is unable to move to.
 
 
