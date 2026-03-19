@@ -277,7 +277,6 @@ public class PlayerStats : MonoBehaviour
 
 ```
 
-<img width="1021" height="641" alt="image" src="https://github.com/user-attachments/assets/46f627a6-6aca-47e2-ae4b-5f34a632d773" />
 All the variables are placed in the same space with headers to separate them in the inspector
 
 ```cs
@@ -301,7 +300,6 @@ public void Start()
 }
 ```
 
-<img width="1647" height="348" alt="image" src="https://github.com/user-attachments/assets/4085438e-7b7d-49f1-84cd-aa1cf39d157e" />
 Gets all the objects and private variables I also used the find first gameobject with tag to make it quick to test the information
 
 ```cs
@@ -338,7 +336,6 @@ public void Direction(InputAction.CallbackContext context)
 }
 ```
 
-<img width="1618" height="606" alt="image" src="https://github.com/user-attachments/assets/fd08bdde-6433-4303-b299-25777613ff16" />
 these comprise of inputs from the player using the new input system which uses unity events via the use of callbackcontext which just makes it more reconfigurable for keybinds.
  
 ```cs
@@ -380,7 +377,6 @@ public void OpenMenu(InputAction.CallbackContext context)
 }
 ```
 
-<img width="1625" height="631" alt="image" src="https://github.com/user-attachments/assets/0a120a56-a2c4-4069-b9a1-ce8b4bcbcd6d" />
 these lines of code primarily are used to display UI as required while also making the inputs be multifunctional to reduce for amount of keybind overall required which is essential for controller and arcade implementation
 
 ```cs
@@ -427,7 +423,114 @@ public void Interacted()
 }
 ```
 
-<img width="1619" height="639" alt="image" src="https://github.com/user-attachments/assets/16d0a9eb-8569-4470-8d0e-a90c57ce3712" />
+```cs
+
+    public void Bind(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            Debug.Log("started");
+        }
+        if (context.performed)
+        {
+            Debug.Log("Held");
+
+            if (AbilityReady)
+            {
+                if (CurrentHealth + HealingAmount >= maxHealth)
+                {
+                    CurrentHealth = maxHealth;
+                }
+                else
+                {
+                    CurrentHealth += maxHealth;
+                }
+
+                focusAmount -= FocusTaken;
+
+                PlayerManager.instance.LoadMasks();
+                PlayerManager.instance.LoadFocus();
+            }
+            else
+            {
+                Debug.Log("Not Enough Focus");
+            }
+        }
+    }
+
+
+    public void PickUpItem(GameObject objectToPickUp)
+    {
+        GroundItem GroundObject = objectToPickUp.GetComponent<GroundItem>();
+
+        var item = GroundObject.gameObject.GetComponent<GroundItem>();
+
+        // Keiran testing
+
+        if (item.Item.IsCurrency)
+        {
+            if (item.Item.Id == 0)
+            {
+                if (GroundObject.amount + worldWideCurrency <= worldWideMaxCurrency)
+                {
+                    worldWideCurrency += GroundObject.amount;
+                    Destroy(objectToPickUp.gameObject);
+                }
+                else if (1 + worldWideCurrency < worldWideMaxCurrency)
+                {
+                    int count = 0;
+                    for (int i = 1; i < GroundObject.amount; i++)
+                    {
+                        if (worldWideCurrency + 1 * i < worldWideMaxCurrency)
+                        {
+                            count++;
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }  // this just counts how many be added to the inventory 
+
+                    worldWideCurrency += count;
+                    GroundObject.gameObject.GetComponent<GroundItem>().amount = GroundObject.amount - count;
+                }
+            }
+            else
+            {
+                LocalCurrency[0] += GroundObject.amount;
+
+
+                if (GroundObject.amount + LocalCurrency[0] <= localCurrencyMax)
+                {
+                    LocalCurrency[0] += GroundObject.amount;
+                }
+                else if (1 + LocalCurrency[0] < localCurrencyMax)
+                {
+                    int count = 0;
+                    for (int i = 1; i < GroundObject.amount; i++)
+                    {
+                        if (LocalCurrency[0] + 1 * i < localCurrencyMax)
+                        {
+                            count++;
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }  // this just counts how many be added to the inventory 
+
+                    LocalCurrency[0] += count;
+                    GroundObject.gameObject.GetComponent<GroundItem>().amount = GroundObject.amount - count;
+                }
+            }
+        }
+        else
+        {
+            // other types of object to add to character
+        }
+    }
+```
+
 Functional aspects of the already mentioned scripts shown above. these primarily use the players inputs to show the direction by manipulating the sprite using the rotation as well as changing the location of the area for the attack area for the combat
 
 this also shows the area to interact which is primarily used by other scripts to allow for the all player inputs be centralised on the player which was vital due to the multiplayer aspects.
