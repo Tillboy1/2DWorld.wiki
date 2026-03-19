@@ -1,49 +1,7 @@
 planning of game aspects:
 
+
 ```cs
-public class PlayerMovement : MonoBehaviour
-{
-    [SerializeField]
-    FlowCamera PrefabCamera;
-    public FlowCamera CurrentCamera;
-
-    private Vector2 m_moveAmt;
-    private bool isjumpHeld; // Clicking jump
-    private bool isHeldJump; // holding jump
-    private bool isOnGround;
-    private bool canJumpAgain = true;
-
-    public Rigidbody2D rb;
-
-    [SerializeField]
-    public LayerMask groundMask;
-    public Vector2 LastStableGround;
-
-    public float moveSpeed = 5;
-    public float jumpPower = 5;
-    public float jumpTimeHoldable;
-
-    [Header("Climbing")]
-    public bool UnlockedClimbing;
-    public bool isClimbing;
-    public float ClimbSpeed;
-    public bool StillClimbing = false;
-
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        canJumpAgain = true;
-
-
-        CurrentCamera = Instantiate(PrefabCamera, this.GetComponent<PlayerStats>().lastRestLocation, new Quaternion(0, 0, 0, 0));
-        CurrentCamera.player = this.gameObject;
-        //this.GetComponent<PlayerStats>().UICanvas.GetComponent<Canvas>().worldCamera = CurrentCamera.transform.GetChild(0).GetComponent<Camera>();
-    }
-    private void Update()
-    {
-        Debug.DrawRay(this.transform.position, Vector2.down * 1.0f, Color.red);
-    }
-
     public void Jump()
     {
         if (this.gameObject.GetComponent<PlayerStats>().currentlyDead == false && this.gameObject.GetComponent<PlayerStats>().AbleToMove == true)
@@ -178,6 +136,52 @@ public class PlayerMovement : MonoBehaviour
 made a layout for the first area design this helped streamline the process of figuring out the locations of objects as well as desired mechanics like the breakable walls, rest locations, Switches, Doorways, enemy spawn locations as well as spike locations
 
 pseudocode of code - Movement And Climbing
+
+```cs
+public class PlayerMovement : MonoBehaviour
+{
+    [SerializeField]
+    FlowCamera PrefabCamera;
+    public FlowCamera CurrentCamera;
+
+    private Vector2 m_moveAmt;
+    private bool isjumpHeld; // Clicking jump
+    private bool isHeldJump; // holding jump
+    private bool isOnGround;
+    private bool canJumpAgain = true;
+
+    public Rigidbody2D rb;
+
+    [SerializeField]
+    public LayerMask groundMask;
+    public Vector2 LastStableGround;
+
+    public float moveSpeed = 5;
+    public float jumpPower = 5;
+    public float jumpTimeHoldable;
+
+    [Header("Climbing")]
+    public bool UnlockedClimbing;
+    public bool isClimbing;
+    public float ClimbSpeed;
+    public bool StillClimbing = false;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        canJumpAgain = true;
+
+
+        CurrentCamera = Instantiate(PrefabCamera, this.GetComponent<PlayerStats>().lastRestLocation, new Quaternion(0, 0, 0, 0));
+        CurrentCamera.player = this.gameObject;
+        //this.GetComponent<PlayerStats>().UICanvas.GetComponent<Canvas>().worldCamera = CurrentCamera.transform.GetChild(0).GetComponent<Camera>();
+    }
+    private void Update()
+    {
+        Debug.DrawRay(this.transform.position, Vector2.down * 1.0f, Color.red);
+    }
+```
+
 <img width="1785" height="1316" alt="image" src="https://github.com/user-attachments/assets/00183688-e89e-40f6-967e-bc139883f603" />
 this also holds the public variables to make it easy to change any variable names and keeps them in groups for ease of reading
 
