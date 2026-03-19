@@ -2,53 +2,6 @@ planning of game aspects:
 
 
 ```cs
-    public void Jump()
-    {
-        if (this.gameObject.GetComponent<PlayerStats>().currentlyDead == false && this.gameObject.GetComponent<PlayerStats>().AbleToMove == true)
-        {
-            isOnGround = Groundcheck(1f);
-            // if is the jump button held
-            if (isjumpHeld)
-            {
-                //if (isClimbing)
-                //{
-                //    isClimbing = false;
-                //}
-
-                // and if the player is on ground
-                if (isOnGround)
-                {
-                    LastStableGround = this.transform.position;
-                    // can the player jump again, thisis the lock.
-                    if (canJumpAgain)
-                    {
-                        rb.AddForce(new Vector2(0, jumpPower), ForceMode2D.Impulse);
-                        canJumpAgain = false;
-                        StartCoroutine(DelayedJump());
-                    }
-                }
-                else if (isHeldJump)
-                {
-                    rb.AddForce(new Vector2(0, jumpPower));
-                }
-
-            }
-        }
-    }
-
-    private void FixedUpdate()
-    {
-        Jump();
-        if (this.gameObject.GetComponent<PlayerStats>().currentlyDead == false && this.gameObject.GetComponent<PlayerStats>().AbleToMove && !isClimbing)
-        {
-            Walking();
-        }
-        else if (this.gameObject.GetComponent<PlayerStats>().currentlyDead == false && this.gameObject.GetComponent<PlayerStats>().AbleToMove && isClimbing)
-        {
-            Climbing();
-        }
-    }
-
     public void MoveInput(InputAction.CallbackContext context)
     {
         m_moveAmt = context.ReadValue<Vector2>();
@@ -186,8 +139,60 @@ this also holds the public variables to make it easy to change any variable name
 
 I use a instance system to make it so each spawned player will get there own camera which also sets the current camera into the code this is useful for the flow camera script following the player so the player can add data to the follow camera
 
+```cs
+    private void FixedUpdate()
+    {
+        Jump();
+        if (this.gameObject.GetComponent<PlayerStats>().currentlyDead == false && this.gameObject.GetComponent<PlayerStats>().AbleToMove && !isClimbing)
+        {
+            Walking();
+        }
+        else if (this.gameObject.GetComponent<PlayerStats>().currentlyDead == false && this.gameObject.GetComponent<PlayerStats>().AbleToMove && isClimbing)
+        {
+            Climbing();
+        }
+    }
+```
+
 <img width="2084" height="347" alt="image" src="https://github.com/user-attachments/assets/d43e1448-2341-488e-88e7-7e55a29b2576" />
 I used fixed update so then differing fps between computers will not increase or reduce the amount of movement and jump speed from the players perspective which could make the game unplayable
+
+
+```cs
+    public void Jump()
+    {
+        if (this.gameObject.GetComponent<PlayerStats>().currentlyDead == false && this.gameObject.GetComponent<PlayerStats>().AbleToMove == true)
+        {
+            isOnGround = Groundcheck(1f);
+            // if is the jump button held
+            if (isjumpHeld)
+            {
+                //if (isClimbing)
+                //{
+                //    isClimbing = false;
+                //}
+
+                // and if the player is on ground
+                if (isOnGround)
+                {
+                    LastStableGround = this.transform.position;
+                    // can the player jump again, thisis the lock.
+                    if (canJumpAgain)
+                    {
+                        rb.AddForce(new Vector2(0, jumpPower), ForceMode2D.Impulse);
+                        canJumpAgain = false;
+                        StartCoroutine(DelayedJump());
+                    }
+                }
+                else if (isHeldJump)
+                {
+                    rb.AddForce(new Vector2(0, jumpPower));
+                }
+
+            }
+        }
+    }
+```
 
 <img width="2062" height="893" alt="image" src="https://github.com/user-attachments/assets/0b6067f7-133e-46ce-b270-2366911e8fa0" />
 the jump part of the scripts uses a raycast to find if there is a object with the ground layer mask on the object. 
